@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANALYTICA - Finansal Analiz Platformu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --bg-dark: #121828; --bg-card: #1B2135; --text-light: #F0F2F5;
+            --text-muted: #aab2c0; --accent-blue: #3A86FF; --accent-green: #3DDC97;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-dark); color: var(--text-light); }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        header { position: sticky; top: 0; left: 0; width: 100%; padding: 1.5rem 0; z-index: 1000; background-color: rgba(18, 24, 40, 0.85); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        nav { display: flex; justify-content: space-between; align-items: center; width: 90%; max-width: 1200px; margin: 0 auto; }
+        .logo { font-size: 2rem; font-weight: 700; color: #ffffff; text-decoration: none; }
+        .nav-links ul { list-style: none; display: flex; gap: 2.5rem; }
+        .nav-links a { color: var(--text-light); text-decoration: none; font-weight: 600; font-size: 1rem; transition: color 0.3s ease; }
+        .nav-links a:hover, .logo:hover { color: var(--accent-blue); }
+        #hero { height: 100vh; background-image: linear-gradient(rgba(18, 24, 40, 0.8), rgba(18, 24, 40, 1)), url(https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero-content { max-width: 800px; }
+        .hero-content h1 { font-size: 4.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .hero-content p { font-size: 1.2rem; font-weight: 300; margin-bottom: 2rem; color: var(--text-muted); }
+        .cta-button { background-color: var(--accent-blue); color: #ffffff; padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: background-color 0.3s ease; display: inline-block; }
+        .cta-button:hover { background-color: #357abd; }
+        .content-section { padding: 100px 0; border-top: 1px solid #2a3b4f;}
+        .content-section h2 { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; position: relative; padding-bottom: 1rem; }
+        .content-section h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background-color: var(--accent-blue); border-radius: 2px; }
+        .card { background-color: var(--bg-card); padding: 2.5rem; border-radius: 12px; }
+        .input-group { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+        #stock-input, #amount-input { flex: 1 1 200px; background-color: var(--bg-dark); border: 1px solid #334155; border-radius: 8px; padding: 1rem; font-size: 1rem; color: var(--text-light); }
+        #add-button { flex: 1 1 100px; background-color: var(--accent-blue); color: #fff; padding: 1rem 2rem; font-size: 1rem; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; }
+        #portfolio-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .portfolio-item { background: var(--bg-dark); padding: 0.8rem 1rem; border-radius: 6px; border-left: 4px solid var(--accent-green); display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+        .delete-btn { background: none; border: none; color: var(--accent-red); font-size: 1.5rem; cursor: pointer; }
+        .empty-portfolio-msg { color: var(--text-muted); grid-column: 1 / -1; text-align: center; padding: 2rem; }
+        .profile-summary { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #334155; }
+        .summary-box { background-color: var(--bg-dark); padding: 1rem; border-radius: 8px; text-align: center; width: 180px; }
+        .summary-box .value { font-size: 2rem; font-weight: 700; color: var(--accent-blue); }
+        .summary-box .label { font-size: 0.9rem; color: var(--text-muted); }
+        .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .step-item { background-color: var(--bg-card); padding: 2rem; border-radius: 12px; border-top: 4px solid var(--accent-green); }
+        .step-item h3 { font-size: 1.5rem; color: var(--accent-green); margin-bottom: 1rem; }
+        .step-item p { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#hero" class="logo">ANALYTICA</a>
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="#portfolio">Portföy</a></li>
+                        <li><a href="#how-to-use">Nasıl Kullanılır?</a></li>
+                        <li><a href="#methodology">Metodoloji</a></li>
+                        <li><a href="/profile">Profil & Analiz</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Veriye Dayalı Finansal Analiz</h1>
+                <p>Portföyünüzü oluşturun, sayısal yöntemlerin gücüyle piyasaları analiz edin ve bilinçli kararlar verin.</p>
+                <a href="#portfolio" class="cta-button">Başla</a>
+            </div>
+        </section>
+
+        <section id="portfolio" class="content-section">
+            <div class="container">
+                <h2>Portföy Yönetimi</h2>
+                <div class="card">
+                    <p style="text-align: center; margin-bottom: 2rem; color: var(--text-muted);">Aşağıdan portföyünüze hisse senetleri ve yatırım miktarlarını ekleyin. Bu veriler tarayıcınızda saklanacaktır. Analizleri görmek için menüdeki "Profil & Analiz" linkine tıklayın.</p>
+                    <div class="profile-summary">
+                        <div class="summary-box">
+                            <div id="stock-count" class="value">0</div>
+                            <div class="label">Hisse Sayısı</div>
+                        </div>
+                        <div class="summary-box">
+                            <div id="total-investment" class="value">0 TL</div>
+                            <div class="label">Toplam Yatırım</div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="stock-input" placeholder="Hisse Kodu Girin (Örn: TUPRS.IS)" list="stock-suggestions">
+                        <datalist id="stock-suggestions">
+                            <option value="AKBNK.IS"></option><option value="ARCLK.IS"></option><option value="ASELS.IS"></option><option value="BIMAS.IS"></option><option value="EREGL.IS"></option><option value="FROTO.IS"></option><option value="GARAN.IS"></option><option value="KCHOL.IS"></option><option value="PETKM.IS"></option><option value="PGSUS.IS"></option><option value="SAHOL.IS"></option><option value="SISE.IS"></option><option value="TCELL.IS"></option><option value="THYAO.IS"></option><option value="TUPRS.IS"></option><option value="YKBNK.IS"></option>
+                        </datalist>
+                        <input type="number" id="amount-input" placeholder="Yatırım Miktarı (TL)" min="0">
+                        <button id="add-button">Ekle</button>
+                    </div>
+                    <div id="portfolio-items"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="how-to-use" class="content-section" style="background-color: var(--bg-card);">
+             <div class="container">
+                <h2>Platform Nasıl Kullanılır?</h2>
+                <div class="step-grid">
+                    <div class="step-item">
+                        <h3>Adım 1: Portföyünüzü Oluşturun</h3>
+                        <p>Yukarıdaki 'Portföy Yönetimi' bölümüne gidin. Analiz etmek istediğiniz hisse senedinin Borsa İstanbul kodunu (örn: `GARAN.IS`) ve bu hisseye ne kadarlık bir yatırım yaptığınızı ilgili kutulara girin. 'Ekle' butonuna basarak hisselerinizi portföyünüze dahil edin.</p>
+                    </div>
+                    <div class="step-item">
+                        <h3>Adım 2: Analiz Sayfasına Gidin</h3>
+                        <p>Portföyünüze en az bir hisse ekledikten sonra, sayfanın en üstündeki menüde yer alan 'Profil & Analiz' linkine tıklayın. Bu link sizi, tüm detaylı sayısal analizlerin ve portföyünüzün günlük performansının yer aldığı kişisel analiz sayfanıza götürecektir.</p>
+                    </div>
+                    <div class="step-item">
+                        <h3>Adım 3: Sonuçları Yorumlayın</h3>
+                        <p>Profil sayfanızda, portföyünüzün günlük kar/zarar durumunu ve her bir sayısal analizin (Optimizasyon, Momentum, İnterpolasyon vb.) sonuçlarını gösteren kartlar bulacaksınız. Her kartın altında, o analizin ne anlama geldiğini ve nasıl yorumlamanız gerektiğini anlatan basit açıklamalar yer almaktadır.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="methodology" class="content-section">
+             <div class="container">
+                <h2>Kullanılan Sayısal Yöntemler</h2>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto;">Bu platform, ham finansal verileri anlamlı ve eyleme dönüştürülebilir içgörülere dönüştürmek için, ileri düzey sayısal yöntemi kullanır. Bu teknikler arasında, fiyat trendlerinin gücünü ölçmek için Sayısal Türev, eksik verileri tamamlamak için İnterpolasyon, piyasa beklentilerini ortaya çıkarmak için Kök Bulma ve en verimli portföyü oluşturmak için Optimizasyon gibi güçlü araçlar bulunmaktadır. Her bir analizin, kullanıcı dostu yorumlarla birlikte detaylı açıklaması, "Profil & Analiz" sayfasında sunulmaktadır.</p>
+            </div>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
